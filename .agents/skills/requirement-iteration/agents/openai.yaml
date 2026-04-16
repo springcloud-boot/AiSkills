@@ -1,0 +1,7 @@
+interface:
+  display_name: "需求迭代"
+  short_description: "将模糊需求收敛成可执行迭代计划、风险清单与验收标准"
+  default_prompt: "Use $requirement-iteration to turn a rough request into a scoped iteration plan with risks, acceptance criteria, and validation steps."
+
+policy:
+  allow_implicit_invocation: true

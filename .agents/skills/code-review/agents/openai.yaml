@@ -1,0 +1,7 @@
+interface:
+  display_name: "代码评审"
+  short_description: "针对代码变更识别缺陷、回归风险、测试缺口与上线隐患"
+  default_prompt: "Use $code-review to review a change for bugs, regressions, risk, and missing tests."
+
+policy:
+  allow_implicit_invocation: true

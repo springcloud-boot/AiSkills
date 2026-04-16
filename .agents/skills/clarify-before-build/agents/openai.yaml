@@ -1,0 +1,7 @@
+interface:
+  display_name: "开发前澄清"
+  short_description: "先批量问清阻断问题、冻结边界和兼容约束，再开始编码，减少返工"
+  default_prompt: "Use $clarify-before-build to inspect the current implementation, ask blocking clarification questions in one batch, freeze the requirement boundary, and only then start coding."
+
+policy:
+  allow_implicit_invocation: true
