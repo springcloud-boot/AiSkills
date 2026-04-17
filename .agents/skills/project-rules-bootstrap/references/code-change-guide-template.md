@@ -19,3 +19,4 @@ Use this template when the repository needs a routed doc for implementation work
 - explain what changed and what remains unverified
 - run `git status --short`
 - do not stage unrelated changes
+- keep project-specific implementation notes tied to current code evidence, not generic assumptions

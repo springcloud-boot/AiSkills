@@ -17,3 +17,4 @@ Use this template when the repository often handles environment mismatch, black-
 - verify method, path, params, headers, cookies, account, tenant, and environment
 - do elimination tests for suspicious parameters
 - do not claim a fix is live without deployment or cache confirmation
+- only add repository-specific issue patterns when they are backed by current code or black-box evidence

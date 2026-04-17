@@ -18,8 +18,7 @@ The root `AGENTS.md` should stay thin. Keep only three categories:
 
 - which files are allowed to remain in root
 - where routed docs live
-- where project docs live
-- where topic records live
+- keep root `AGENTS.md` free of project facts unless they are always-on hard constraints backed by current code
 
 ## What to Move Out of Root AGENTS
 
@@ -31,6 +30,7 @@ Move these into routed docs unless the repository truly needs them always loaded
 - document naming and archival conventions
 - review evidence details
 - issue-repair comparison workflow
+- project-specific reading entrypoints better suited for `docs/agent/PROJECT_AGENT_GUIDE.md`
 
 ## Rewrite Rule
 

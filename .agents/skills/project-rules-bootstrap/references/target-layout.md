@@ -14,13 +14,6 @@ Use this layout unless the repository already has a stronger project-specific co
       RESULT_GUIDE.md
       ISSUE_REPAIR_GUIDE.md
       prompts/
-    project/
-      PROJECT_HANDOVER.md
-    workitems/
-      README.md
-      <topic>/
-        CURRENT.md
-        history/
 ```
 
 ## Placement Rules
@@ -32,19 +25,6 @@ Use this layout unless the repository already has a stronger project-specific co
   - routed rules
   - scenario guides
   - prompt templates
-- `docs/project/`:
-  - project handover
-  - system overview
-  - newcomer onboarding
-- `docs/workitems/`:
-  - requirement plans
-  - issue-repair notes
-  - change records
-  - verification records
-
-## Topic Folder Rules
-
-- One topic, one folder.
-- `CURRENT.md` is the current effective version.
-- Keep history only when the topic actually evolves across iterations.
-- Prefer stable business-oriented topic names over branch names.
+- Out of scope for this skill:
+  - `docs/project/`
+  - `docs/workitems/`

@@ -1,7 +1,7 @@
 interface:
-  display_name: "项目规则初始化"
-  short_description: "先产出迁移计划并等待确认，再收敛根 AGENTS，建立 docs 路由结构并迁移散落文档"
-  default_prompt: "Use $project-rules-bootstrap to inspect the current repository, produce a migration plan and file mapping first, wait for confirmation, and only then thin the root AGENTS.md, create routed docs under docs/agent, and migrate scattered markdown files."
+  display_name: "编码约束生成"
+  short_description: "先扫描代码取证并出计划，确认后只生成或更新 AGENTS.md 与 docs/agent/*.md"
+  default_prompt: "Use $project-rules-bootstrap to scan the current repository first, draft an evidence-based plan, wait for confirmation, and only then generate or update AGENTS.md and docs/agent/*.md."
 
 policy:
   allow_implicit_invocation: false

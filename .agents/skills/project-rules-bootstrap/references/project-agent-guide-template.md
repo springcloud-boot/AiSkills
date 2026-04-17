@@ -18,8 +18,8 @@ Use this template to keep `docs/agent/PROJECT_AGENT_GUIDE.md` as a routing file,
   - `CODE_CHANGE_GUIDE.md`
   - `RESULT_GUIDE.md`
   - `ISSUE_REPAIR_GUIDE.md`
-  - `../project/PROJECT_HANDOVER.md`
-  - `../workitems/README.md`
+- When writing project-specific reading entrypoints, only include files, modules, or startup points confirmed from the current code scan.
+- Mark missing or unverified repository facts as `待核实`.
 
 ## Avoid
 

@@ -16,3 +16,4 @@ Use this template when the repository wants stricter rules for deterministic con
 - require entry evidence plus call-chain or final-point evidence
 - keep `findings` limited to verified issues
 - downgrade unverified items to `待核实` or `需人工确认`
+- do not present repository-specific facts unless they were confirmed during the current scan
