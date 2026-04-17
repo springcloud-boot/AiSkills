@@ -1,0 +1,7 @@
+interface:
+  display_name: "项目规则初始化"
+  short_description: "先产出迁移计划并等待确认，再收敛根 AGENTS，建立 docs 路由结构并迁移散落文档"
+  default_prompt: "Use $project-rules-bootstrap to inspect the current repository, produce a migration plan and file mapping first, wait for confirmation, and only then thin the root AGENTS.md, create routed docs under docs/agent, and migrate scattered markdown files."
+
+policy:
+  allow_implicit_invocation: false

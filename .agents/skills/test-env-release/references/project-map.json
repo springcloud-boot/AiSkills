@@ -1,0 +1,55 @@
+{
+  "defaults": {
+    "branch_param": "branch",
+    "jenkins_image_job_pattern": "testbp-{project}",
+    "jenkins_package_job_pattern": "package_{project}",
+    "jenkins_release_strategy": "image_only",
+    "jenkins_timeout_seconds": 1800,
+    "jenkins_downstream_timeout_seconds": 1800,
+    "rollout_timeout_seconds": 600,
+    "deploy_mode": "auto"
+  },
+  "projects": {
+    "channel-center": {
+      "jenkins_release_strategy": "package_then_image",
+      "jenkins_package_job": "package_channel-center",
+      "package_build_params": {
+        "jdk1.8": "jdk1.8"
+      },
+      "jenkins_image_job": "testbp-channel-center",
+      "namespace": "eslink",
+      "workload_type": "statefulset",
+      "workload_name": "channel-center",
+      "container_name": "channel-center",
+      "notes": "脚本会先核实 package_channel-center 是否声明自动下游到 testbp-channel-center。当前历史构建显示两者通常走 package(branch,jdk1.8=jdk1.8) -> testbp 自动下游链路；如果未检测到自动下游，脚本会在 package 完成后停住并等待人工决定是否继续手动触发 testbp。"
+    },
+    "engineering-server": {
+      "jenkins_release_strategy": "package_then_image",
+      "jenkins_package_job": "package_engineering-server",
+      "jenkins_image_job": "testbp-engineering-server",
+      "branch_param": "tag",
+      "package_build_params": {
+        "jdk1.8": "jdk1.8"
+      },
+      "namespace": "eslink",
+      "workload_type": "statefulset",
+      "workload_name": "engineering-server",
+      "container_name": "engineering-server",
+      "notes": "已确认 package_engineering-server 的源码参数名为 tag，最近成功构建使用 origin/htjh_test；package_engineering-server 与 testbp-engineering-server 存在自动上下游关系。"
+    },
+    "push-server": {
+      "jenkins_release_strategy": "package_then_image",
+      "jenkins_package_job": "package_push-server",
+      "jenkins_image_job": "testbp-push-server",
+      "branch_param": "tag",
+      "package_build_params": {
+        "jdk1.8": "jdk1.8"
+      },
+      "namespace": "eslink",
+      "workload_type": "statefulset",
+      "workload_name": "push-server",
+      "container_name": "push-server",
+      "notes": "已确认 package_push-server 的源码参数名为 tag，testbp-push-server 为自动下游任务；Kuboard 对应测试工作负载为 statefulset/push-server。"
+    }
+  }
+}

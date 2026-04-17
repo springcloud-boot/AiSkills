@@ -1,0 +1,7 @@
+interface:
+  display_name: "测试环境发布"
+  short_description: "按项目名与分支触发Jenkins打镜像并更新测试环境工作负载"
+  default_prompt: "Use $test-env-release to build a test image from Jenkins and deploy it to the mapped Kubernetes workload."
+
+policy:
+  allow_implicit_invocation: true
