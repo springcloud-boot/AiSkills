@@ -5,6 +5,7 @@ The root `AGENTS.md` should stay thin. Keep only three categories:
 ## 1. Loading Order
 
 - which routed docs to read by default
+- route to `docs/agent/编码约束.md` as the main always-on constraint document
 - which routed docs to load only for review, issue repair, code change, or project handover tasks
 
 ## 2. Global Hard Constraints
@@ -13,6 +14,7 @@ The root `AGENTS.md` should stay thin. Keep only three categories:
 - complete the five checks before deterministic claims
 - use black-box comparison first for mismatch and parameter-effect issues
 - downgrade to `待核实` or `需人工确认` when evidence is incomplete
+- keep most detailed hard constraints in `docs/agent/编码约束.md` instead of expanding root `AGENTS.md`
 
 ## 3. Root and Document Rules
 
@@ -31,6 +33,7 @@ Move these into routed docs unless the repository truly needs them always loaded
 - review evidence details
 - issue-repair comparison workflow
 - project-specific reading entrypoints better suited for `docs/agent/PROJECT_AGENT_GUIDE.md`
+- anti-hallucination and evidence-binding detail better suited for `docs/agent/编码约束.md`
 
 ## Rewrite Rule
 

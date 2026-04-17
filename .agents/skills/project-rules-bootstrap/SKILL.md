@@ -11,6 +11,7 @@ Use this skill when the user wants one reusable pattern for:
 
 - evidence-based repository coding constraints
 - a thin root `AGENTS.md`
+- a dedicated `docs/agent/编码约束.md` that carries the anti-hallucination and evidence rules
 - routed guidance under `docs/agent/`
 
 This skill is for generating or refreshing repository coding constraints. It is not a generic documentation pass.
@@ -43,6 +44,7 @@ Treat this as a two-phase operation:
 - Do not move, rewrite, delete, or overwrite files until the user explicitly confirms the plan.
 - This skill only manages:
   - `AGENTS.md`
+  - `docs/agent/编码约束.md`
   - `docs/agent/PROJECT_AGENT_GUIDE.md`
   - `docs/agent/CODE_CHANGE_GUIDE.md`
   - `docs/agent/RESULT_GUIDE.md`
@@ -69,20 +71,27 @@ Treat this as a two-phase operation:
 - Move implementation workflow, Git, validation, and other scenario-specific detail into routed docs under `docs/agent/`.
 - If the repository already has project-specific hard constraints, preserve them in root `AGENTS.md` instead of blindly replacing the file.
 - Prefer editing and preserving existing content over replacing the whole file with a generic version.
+- Prefer putting anti-hallucination, evidence-threshold, and no-naming-inference rules into `docs/agent/编码约束.md`, then let root `AGENTS.md` route to it.
 - Keep repository facts out of root `AGENTS.md` unless they are always-on hard constraints.
 
 ### 5. Create or update routed docs with templates
 
 - Read the matching template before creating or rewriting each routed doc:
+  - [references/coding-constraints-template.md](references/coding-constraints-template.md)
   - [references/project-agent-guide-template.md](references/project-agent-guide-template.md)
   - [references/code-change-guide-template.md](references/code-change-guide-template.md)
   - [references/result-guide-template.md](references/result-guide-template.md)
   - [references/issue-repair-guide-template.md](references/issue-repair-guide-template.md)
+- Create or update `docs/agent/编码约束.md` as the main always-on constraints document.
 - Create or update `docs/agent/PROJECT_AGENT_GUIDE.md` as the routing entry.
 - Create or update `docs/agent/CODE_CHANGE_GUIDE.md` when code-change workflow, validation, Git, or document-archiving rules exist.
 - Create or update `docs/agent/RESULT_GUIDE.md` when the repo needs strict evidence rules for reviews or deterministic conclusions.
 - Create or update `docs/agent/ISSUE_REPAIR_GUIDE.md` when the repo frequently has black-box debugging, environment mismatch, or API-diff tasks.
 - When writing repository-specific details into these docs, only write facts backed by the code scan or explicitly mark them `待核实`.
+- In `docs/agent/编码约束.md`, every repository-specific constraint should include explicit evidence binding:
+  - the constraint itself
+  - one or more evidence paths
+  - `待核实` when the evidence is incomplete
 
 ### 6. Validate the generated constraints
 
@@ -101,6 +110,7 @@ Treat this as a two-phase operation:
 - Do not perform writes before the migration plan is shown and explicitly confirmed.
 - Do not write repository-specific facts unless they are backed by current code evidence.
 - If the code scan is incomplete, downgrade the missing parts to `待核实` instead of filling them with generic prose.
+- Do not allow candidate matches from scan scripts to become final claims without human review or additional code reading.
 - Do not claim the repository uses a route or structure that you did not actually create or verify.
 - Do not overwrite unrelated docs just to fit the template.
 - Prefer preserving project-specific constraints over forcing a generic layout.
@@ -118,6 +128,7 @@ Treat this as a two-phase operation:
 - Read [references/evidence-scan-checklist.md](references/evidence-scan-checklist.md) before drafting repository-specific constraints.
 - Read [references/target-layout.md](references/target-layout.md) before creating folders or writing files.
 - Read [references/root-agents-template.md](references/root-agents-template.md) before rewriting the root `AGENTS.md`.
+- Read [references/coding-constraints-template.md](references/coding-constraints-template.md) before creating `docs/agent/编码约束.md`.
 - Read [references/project-agent-guide-template.md](references/project-agent-guide-template.md) before creating `docs/agent/PROJECT_AGENT_GUIDE.md`.
 - Read [references/code-change-guide-template.md](references/code-change-guide-template.md) before creating `docs/agent/CODE_CHANGE_GUIDE.md`.
 - Read [references/result-guide-template.md](references/result-guide-template.md) before creating `docs/agent/RESULT_GUIDE.md`.

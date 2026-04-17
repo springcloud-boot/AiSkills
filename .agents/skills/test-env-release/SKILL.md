@@ -72,6 +72,7 @@ This skill is designed to be shareable: the repository keeps no plaintext creden
 
 - If Jenkins succeeds but neither `kubectl` nor Kuboard API access is available, output the image and the exact remaining blocker.
 - If only Kuboard UI access exists, follow [references/manual-kuboard-checklist.md](references/manual-kuboard-checklist.md) for the manual update until `kubectl` access is provided.
+- If Jenkins fails, use [references/jenkins-troubleshooting.md](references/jenkins-troubleshooting.md) to separate parameter failures, code compile failures, dependency corruption, image build failures, and rollout failures.
 
 ## Output Rules
 
@@ -97,5 +98,7 @@ This skill is designed to be shareable: the repository keeps no plaintext creden
 ## References
 
 - Read [references/project-map.json](references/project-map.json) for project-specific mappings.
+- Read [references/project-map.example.json](references/project-map.example.json) when adding a new project mapping.
 - Read [references/setup.md](references/setup.md) before the first execution on a new machine.
+- Read [references/jenkins-troubleshooting.md](references/jenkins-troubleshooting.md) when a Jenkins job fails and you need a quick diagnosis path.
 - Read [references/manual-kuboard-checklist.md](references/manual-kuboard-checklist.md) when Kubernetes automation is blocked and a manual Kuboard update is still required.

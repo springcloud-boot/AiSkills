@@ -1,7 +1,7 @@
 interface:
   display_name: "编码约束生成"
-  short_description: "先扫描代码取证并出计划，确认后只生成或更新 AGENTS.md 与 docs/agent/*.md"
-  default_prompt: "Use $project-rules-bootstrap to scan the current repository first, draft an evidence-based plan, wait for confirmation, and only then generate or update AGENTS.md and docs/agent/*.md."
+  short_description: "先扫描代码取证并出计划，确认后生成或更新 AGENTS.md 与 docs/agent/编码约束.md 等约束文件"
+  default_prompt: "Use $project-rules-bootstrap to scan the current repository first, draft an evidence-based plan, wait for confirmation, and only then generate or update AGENTS.md, docs/agent/编码约束.md, and the routed docs under docs/agent."
 
 policy:
   allow_implicit_invocation: false

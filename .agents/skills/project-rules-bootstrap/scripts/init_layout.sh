@@ -19,6 +19,7 @@ ensure_file() {
 }
 
 ensure_file "$repo_root/AGENTS.md" "AGENTS.md"
+ensure_file "$repo_root/docs/agent/编码约束.md" "编码约束"
 ensure_file "$repo_root/docs/agent/PROJECT_AGENT_GUIDE.md" "PROJECT_AGENT_GUIDE.md"
 ensure_file "$repo_root/docs/agent/CODE_CHANGE_GUIDE.md" "CODE_CHANGE_GUIDE.md"
 ensure_file "$repo_root/docs/agent/RESULT_GUIDE.md" "RESULT_GUIDE.md"
