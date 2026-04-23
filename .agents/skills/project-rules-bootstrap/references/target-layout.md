@@ -9,7 +9,7 @@ Use this layout unless the repository already has a stronger project-specific co
   CLAUDE.md
   docs/
     agent/
-      编码约束.md
+      CODING_RULES.md
       PROJECT_AGENT_GUIDE.md
       CODE_CHANGE_GUIDE.md
       RESULT_GUIDE.md

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Review Session B"
+  short_description: "基于 handoff 与 diff 进行独立复核并固定输出 findings"
+  default_prompt: "Use $review-session-b to perform an independent Session B review from the handoff, diff, and verified code paths."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apifox CRUD"
+  short_description: "Create, query, update, and delete Apifox APIs"
+  default_prompt: "Use $apifox-crud to manage an Apifox project through the open API."

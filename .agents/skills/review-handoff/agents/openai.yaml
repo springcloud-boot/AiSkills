@@ -1,0 +1,7 @@
+interface:
+  display_name: "Review Handoff"
+  short_description: "为 Session B 生成可复核的 review 交接清单"
+  default_prompt: "Use $review-handoff to produce a Session A to Session B review handoff package for the completed change."
+
+policy:
+  allow_implicit_invocation: true

@@ -15,7 +15,7 @@ Use this template to keep `docs/agent/PROJECT_AGENT_GUIDE.md` as a routing file,
 - Route to other docs instead of repeating their full content.
 - Link to:
   - `../../AGENTS.md`
-  - `编码约束.md`
+  - `CODING_RULES.md`
   - `CODE_CHANGE_GUIDE.md`
   - `RESULT_GUIDE.md`
   - `ISSUE_REPAIR_GUIDE.md`

@@ -1,6 +1,6 @@
 # 编码约束 Template
 
-Use this template for `docs/agent/编码约束.md`.
+Use this template for `docs/agent/CODING_RULES.md`.
 
 This file is the preferred place for always-on coding constraints that should not bloat root `AGENTS.md`.
 
@@ -17,6 +17,7 @@ This file is the preferred place for always-on coding constraints that should no
 - do not treat scan candidates as confirmed facts
 - require code evidence before repository-specific claims
 - downgrade uncertain items to `待核实` or `需人工确认`
+- implement requirements with minimal necessary changes; do not refactor by default
 
 ## Evidence Binding Format
 
