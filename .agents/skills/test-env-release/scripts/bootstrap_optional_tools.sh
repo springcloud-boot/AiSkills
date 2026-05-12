@@ -7,11 +7,11 @@ RUNTIME_DIR="${SKILL_DIR}/.runtime"
 JRE_ARCHIVE="${RUNTIME_DIR}/jre17.tar.gz"
 JRE_EXTRACT_DIR="${RUNTIME_DIR}/jre17"
 JENKINS_CLI_JAR="${RUNTIME_DIR}/jenkins-cli.jar"
-DEFAULT_SECRET_FILE="${SKILL_DIR}/local/test-env-release.env"
+DEFAULT_SECRET_FILE="${HOME}/.codex/memories/test-env-release.env"
 
 mkdir -p "${RUNTIME_DIR}"
 
-if [[ -z "${TEST_ENV_RELEASE_SECRET_FILE:-}" && -f "${DEFAULT_SECRET_FILE}" ]]; then
+if [[ -z "${TEST_ENV_RELEASE_SECRET_FILE:-}" ]]; then
   export TEST_ENV_RELEASE_SECRET_FILE="${DEFAULT_SECRET_FILE}"
 fi
 
@@ -38,6 +38,9 @@ fi
 if [[ -n "${TEST_ENV_JENKINS_URL:-}" && ! -f "${JENKINS_CLI_JAR}" ]]; then
   echo "[INFO] Downloading jenkins-cli.jar into ${JENKINS_CLI_JAR}"
   curl_args=(-fsSL "${TEST_ENV_JENKINS_URL%/}/jnlpJars/jenkins-cli.jar" -o "${JENKINS_CLI_JAR}")
+  if [[ "${TEST_ENV_RELEASE_USE_PROXY:-}" != "1" ]]; then
+    curl_args=(--noproxy "*" "${curl_args[@]}")
+  fi
   if [[ -n "${TEST_ENV_JENKINS_USER:-}" ]]; then
     if [[ -n "${TEST_ENV_JENKINS_TOKEN:-}" ]]; then
       curl_args=(-u "${TEST_ENV_JENKINS_USER}:${TEST_ENV_JENKINS_TOKEN}" "${curl_args[@]}")

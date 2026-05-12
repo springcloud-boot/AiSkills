@@ -15,7 +15,7 @@
 
 ## 校验方式
 
-- 使用 `python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py <skill-dir>` 校验 skill
+- 使用本机 Codex `skill-creator` 的 `quick_validate.py <skill-dir>` 校验 skill
 - 如需重建 `agents/openai.yaml`，使用 `generate_openai_yaml.py`
 
 ## 交付要求

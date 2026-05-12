@@ -1,0 +1,16 @@
+# Local agent/tool state
+.claude/
+.agents/skills/.claude/
+.codex
+SESSION_CONTINUE.md
+
+# Local runtime outputs
+.agents/skills/**/.runtime/
+**/__pycache__/
+*.pyc
+
+# Local secret/env files
+*.env
+*.env.local
+!.env.example
+!*env.example

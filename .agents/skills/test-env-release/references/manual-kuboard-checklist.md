@@ -5,7 +5,7 @@
 ## 执行前先确认
 
 - Jenkins 已成功输出 `IMAGE_NAME=...`
-- 目标项目在 `references/project-map.json` 中已确认：
+- 目标项目在外部 `TEST_ENV_RELEASE_CONFIG` 指向的 project map 中已确认：
   - `namespace`
   - `workload_type`
   - `workload_name`

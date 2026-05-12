@@ -148,16 +148,13 @@ Ai-Project/
 - Jenkins 打包任务命名规则通常为：`package_{project}`
 - 旧参数插件场景优先走结构化 `/build?delay=0sec` JSON 提交
 - Jenkins 控制台会输出 `IMAGE_NAME=...`，脚本会自动提取
-- 已确认项目映射：
-  - `channel-center`
-  - `engineering-server`
-  - `push-server`
+- 真实项目映射通过仓库外 `TEST_ENV_RELEASE_CONFIG` 指向的 JSON 文件配置
 
 内置内容：
 
 - `SKILL.md`：发布流程与输出规则
-- `references/project-map.json`：项目与工作负载映射
-- `references/project-map.example.json`：可转交配置示例
+- `references/project-map.json`：占位项目映射结构
+- `references/project-map.example.json`：可转交配置示例，不包含真实项目
 - `references/setup.md`：环境变量与执行前准备
 - `references/manual-kuboard-checklist.md`：无法自动部署时的手工兜底步骤
 - `references/jenkins-troubleshooting.md`：常见 Jenkins 构建失败诊断
@@ -173,7 +170,7 @@ Ai-Project/
 - `使用 $project-rules-bootstrap 先扫描当前仓库，再生成编码约束文档`
 - `使用 $requirement-iteration 把这个想法拆成可交付的需求迭代`
 - `使用 $code-review 评审这个改动，重点找 bug 和回归风险`
-- `使用 $test-env-release 发布 channel-center 的 origin/pro 到测试环境`
+- `使用 $test-env-release 发布 example-service 的 origin/example-branch 到测试环境`
 
 项目级约束见 `AGENTS.md` 与 `PROJECT_AGENT_GUIDE.md`。
 
@@ -217,11 +214,11 @@ Ai-Project/
 ## 校验命令
 
 ```bash
-python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py /home/likeke/myProject/Ai-Project/.agents/skills/clarify-before-build
-python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py /home/likeke/myProject/Ai-Project/.agents/skills/project-rules-bootstrap
-python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py /home/likeke/myProject/Ai-Project/.agents/skills/requirement-iteration
-python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py /home/likeke/myProject/Ai-Project/.agents/skills/code-review
-python3 /mnt/c/Users/G006631/.codex/skills/.system/skill-creator/scripts/quick_validate.py /home/likeke/myProject/Ai-Project/.agents/skills/test-env-release
+python3 <path-to-skill-creator>/scripts/quick_validate.py .agents/skills/clarify-before-build
+python3 <path-to-skill-creator>/scripts/quick_validate.py .agents/skills/project-rules-bootstrap
+python3 <path-to-skill-creator>/scripts/quick_validate.py .agents/skills/requirement-iteration
+python3 <path-to-skill-creator>/scripts/quick_validate.py .agents/skills/code-review
+python3 <path-to-skill-creator>/scripts/quick_validate.py .agents/skills/test-env-release
 ```
 
 ## 远端仓库

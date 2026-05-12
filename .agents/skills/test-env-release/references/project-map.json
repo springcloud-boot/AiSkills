@@ -4,116 +4,33 @@
     "jenkins_image_job_pattern": "testbp-{project}",
     "jenkins_package_job_pattern": "package_{project}",
     "jenkins_release_strategy": "image_only",
-    "jenkins_timeout_seconds": 1800,
     "jenkins_downstream_timeout_seconds": 1800,
+    "jenkins_timeout_seconds": 1800,
     "rollout_timeout_seconds": 600,
     "deploy_mode": "auto"
   },
   "projects": {
-    "channel-center": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_channel-center",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "jenkins_image_job": "testbp-channel-center",
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "channel-center",
-      "container_name": "channel-center",
-      "notes": "脚本会先核实 package_channel-center 是否声明自动下游到 testbp-channel-center。当前历史构建显示两者通常走 package(branch,jdk1.8=jdk1.8) -> testbp 自动下游链路；如果未检测到自动下游，脚本会在 package 完成后停住并等待人工决定是否继续手动触发 testbp。"
+    "example-image-only-service": {
+      "namespace": "example-namespace",
+      "workload_type": "deployment",
+      "workload_name": "example-image-only-service",
+      "container_name": "example-image-only-service",
+      "build_params": {
+        "jdk": "jdk1.8"
+      }
     },
-    "engineering-server": {
+    "example-package-then-image-service": {
       "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_engineering-server",
-      "jenkins_image_job": "testbp-engineering-server",
+      "jenkins_package_job": "package_example-service",
+      "jenkins_image_job": "testbp-example-service",
       "branch_param": "tag",
       "package_build_params": {
         "jdk1.8": "jdk1.8"
       },
-      "namespace": "eslink",
+      "namespace": "example-namespace",
       "workload_type": "statefulset",
-      "workload_name": "engineering-server",
-      "container_name": "engineering-server",
-      "notes": "已确认 package_engineering-server 的源码参数名为 tag，最近成功构建使用 origin/htjh_test；package_engineering-server 与 testbp-engineering-server 存在自动上下游关系。"
-    },
-    "push-server": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_push-server",
-      "jenkins_image_job": "testbp-push-server",
-      "branch_param": "tag",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "push-server",
-      "container_name": "push-server",
-      "notes": "已确认 package_push-server 的源码参数名为 tag，testbp-push-server 为自动下游任务；Kuboard 对应测试工作负载为 statefulset/push-server。"
-    },
-    "presystemserver2-server": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_presystemserver2-server",
-      "jenkins_image_job": "testbp-presystemserver2-server",
-      "branch_param": "branch",
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "presystemserver2-server",
-      "container_name": "presystemserver2-server",
-      "notes": "已确认 package_presystemserver2-server 的源码参数名为 branch；package_presystemserver2-server 与 testbp-presystemserver2-server 存在自动上下游关系。2026-04-21 已验证 onlytest -> package_presystemserver2-server #427 -> testbp-presystemserver2-server #419，并成功部署到测试环境 statefulset/presystemserver2-server。"
-    },
-    "utilityserver": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_utilityserver",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "jenkins_image_job": "testbp-utilityserver",
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "utilityserver",
-      "container_name": "utilityserver",
-      "notes": "已确认 package_utilityserver 的源码参数名为 branch，最近成功构建使用 origin/pro_test；package_utilityserver 与 testbp-utilityserver 存在自动上下游关系，测试环境工作负载为 statefulset/utilityserver。"
-    },
-    "front-enesys8spring-server": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_front-enesys8spring-server",
-      "jenkins_image_job": "testbp-front-enesys8spring-server",
-      "branch_param": "tag",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "front-enesys8spring-server",
-      "container_name": "front-enesys8spring-server",
-      "notes": "已确认 package_front-enesys8spring-server 的源码参数名为 tag，今天 2026-04-21 的最近触发记录显示 origin/onlytest 对应 package_front-enesys8spring-server #469（ABORTED）；package_front-enesys8spring-server 与 testbp-front-enesys8spring-server 存在自动上下游关系，测试环境工作负载为 statefulset/front-enesys8spring-server。"
-    },
-    "reserve-server": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_reserve-server",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "jenkins_image_job": "testbp-reserve-server",
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "reserve-server",
-      "container_name": "reserve-server",
-      "notes": "已确认 package_reserve-server 的源码参数名为 branch；最近构建记录显示 origin/pro_test 对应 package_reserve-server #1103、#1102、#1101（SUCCESS）。package_reserve-server 与 testbp-reserve-server 存在自动上下游关系，测试环境工作负载为 statefulset/reserve-server。"
-    },
-    "cloudselfhelp-server": {
-      "jenkins_release_strategy": "package_then_image",
-      "jenkins_package_job": "package_cloudselfhelp-server",
-      "package_build_params": {
-        "jdk1.8": "jdk1.8"
-      },
-      "jenkins_image_job": "testbp-cloudselfhelp-server",
-      "namespace": "eslink",
-      "workload_type": "statefulset",
-      "workload_name": "cloudselfhelp-server",
-      "container_name": "cloudselfhelp-server",
-      "notes": "已确认 package_cloudselfhelp-server 的源码参数名为 branch，最近成功构建使用 origin/pro_test；package_cloudselfhelp-server 与 testbp-cloudselfhelp-server 存在自动上下游关系，测试环境工作负载为 statefulset/cloudselfhelp-server。"
+      "workload_name": "example-service",
+      "container_name": "example-service"
     }
   }
 }

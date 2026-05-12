@@ -276,6 +276,18 @@ search_code_scoped "@RestController([^A-Za-z]|$)|@Controller([^A-Za-z]|$)|@Reque
 print_section 'rpc and service integration candidates'
 search_code_scoped "@DubboService|@Reference|DubboReference|grpc\\.NewServer|grpc\\.Dial|FeignClient|RestTemplate|WebClient|thrift|HttpService"
 
+print_section 'spring dependency injection candidates'
+search_code_scoped '@(Autowired|Resource|Inject|Qualifier|Bean|Component|Service|Repository|Controller|RestController|Configuration)'
+
+print_section 'rpc dependency injection candidates'
+search_code_scoped '@(Reference|DubboReference|DubboService)|org\.apache\.dubbo|com\.alibaba\.dubbo'
+
+print_section 'private dependency field candidates'
+search_code_scoped 'private[[:space:]]+[^;]*(Service|Mapper|Repository|Client|Facade|Adapter|Template|Producer|Consumer)[[:space:]]+[A-Za-z_][A-Za-z0-9_]*[[:space:]]*;'
+
+print_section 'post-change review cue'
+search_scoped 'dependency injection|injection annotation|@Reference|@Autowired|@Resource|constructor injection|待核实|需人工确认'
+
 print_section 'scheduler listener and worker candidates'
 search_code_scoped "@Scheduled|@XxlJob|@KafkaListener|@RabbitListener|@RocketMQMessageListener|implements MessageListener|@EventListener|@SqsListener|@JmsListener|@RabbitHandler|@KafkaHandler|celery|@shared_task|Sidekiq|BullMQ|Agenda"
 

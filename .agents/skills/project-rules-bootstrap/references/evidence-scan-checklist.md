@@ -33,7 +33,15 @@ Before generating repository coding constraints, inspect the current codebase an
 - CLI or worker entrypoints
 - callback or webhook handling entrypoints if present
 
-## 4. Typical Code Organization
+## 4. Dependency Wiring and Framework Conventions
+
+- Spring component stereotypes and injection style: `@Component`, `@Service`, `@Controller`, `@RestController`, `@Configuration`, `@Bean`, `@Autowired`, `@Resource`, constructor injection.
+- RPC wiring conventions: Dubbo `@Reference`, `@DubboReference`, `@DubboService`, older `com.alibaba.dubbo` annotations, or other project-local RPC/client annotations.
+- Mapper / repository wiring conventions: MyBatis mapper scanning, mapper interfaces, repository annotations, XML mapper registration.
+- Repeated dependency-field patterns that are easy to break, especially `private XxxService`, `private XxxMapper`, `private XxxClient`, `private XxxFacade`, `private XxxTemplate`, `private XxxProducer`, or `private XxxConsumer`.
+- If a repository-specific rule is generated from these clues, bind it to actual code examples where dependencies are correctly wired.
+
+## 5. Typical Code Organization
 
 - source roots or multi-package layout
 - orchestration layer
@@ -43,7 +51,7 @@ Before generating repository coding constraints, inspect the current codebase an
 - migrations, schema files, and repository storage conventions
 - external client or adapter locations
 
-## 5. Constraint-Worthy Findings
+## 6. Constraint-Worthy Findings
 
 Only elevate findings into repository-specific constraints when they are backed by current code. Examples:
 
@@ -51,5 +59,7 @@ Only elevate findings into repository-specific constraints when they are backed 
 - evidence that certain entrypoints or config files should be read first
 - repeated runtime or deployment conventions visible in CI, Docker, or env files
 - a repeated pitfall such as parameter aliasing or cache refresh dependency
+- a repeated wiring pitfall such as adding a service/client/RPC field without the matching injection annotation or constructor binding
+- a repeated review pitfall such as code changes being shipped without a final dependency-wiring self-review
 
 If a likely rule cannot be confirmed from code, keep it out of the generated docs or label it `待核实`.

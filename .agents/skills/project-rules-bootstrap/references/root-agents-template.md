@@ -10,6 +10,10 @@ The root `AGENTS.md` should stay thin. Keep only three categories:
 
 ## 2. Global Hard Constraints
 
+- understand before coding
+- keep changes simple and goal-driven
+- make targeted edits only
+- validate against acceptance criteria
 - no naming-based conclusions
 - complete the five checks before deterministic claims
 - use black-box comparison first for mismatch and parameter-effect issues

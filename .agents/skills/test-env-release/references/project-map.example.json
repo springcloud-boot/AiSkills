@@ -11,7 +11,7 @@
   },
   "projects": {
     "example-image-only-service": {
-      "namespace": "eslink",
+      "namespace": "example-namespace",
       "workload_type": "deployment",
       "workload_name": "example-image-only-service",
       "container_name": "example-image-only-service",
@@ -27,7 +27,7 @@
       "package_build_params": {
         "jdk1.8": "jdk1.8"
       },
-      "namespace": "eslink",
+      "namespace": "example-namespace",
       "workload_type": "statefulset",
       "workload_name": "example-service",
       "container_name": "example-service"

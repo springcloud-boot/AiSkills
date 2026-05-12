@@ -1,6 +1,6 @@
 # 环境准备
 
-首次在新机器上执行此 skill 前，优先确认下面这些配置。目标是让别人拿到整个 skill 目录后，只填一个本地凭据文件就能直接运行。
+首次在新机器上执行此 skill 前，优先确认下面这些配置。目标是让仓库只保存通用流程和示例结构，真实测试环境地址、账号、密码、token、项目映射都放在仓库外。
 
 ## Jenkins 凭据
 
@@ -13,26 +13,20 @@
 - `TEST_ENV_KUBOARD_URL`
 - `TEST_ENV_KUBOARD_TOKEN`
 - `TEST_ENV_RELEASE_SECRET_FILE`
+- `TEST_ENV_RELEASE_USE_PROXY`
 
 脚本会优先读取 `TEST_ENV_JENKINS_TOKEN`，如果没有，再回退到 `TEST_ENV_JENKINS_PASSWORD`。
 
-推荐做法是把凭据放到 skill 自带的本地文件里：
-
-- 默认优先路径：`./local/test-env-release.env`
-- 模板文件：`./local/test-env-release.env.example`
-
-使用方式：
+默认情况下，发布脚本会忽略当前 shell 里的 `http_proxy`、`https_proxy`、`all_proxy` 及其大写形式，避免 Jenkins、Kuboard 或 Kubernetes 内网地址被本地代理转发后返回 403 或连接失败。如果某个环境确实必须通过代理访问，显式设置：
 
 ```bash
-cp local/test-env-release.env.example local/test-env-release.env
+TEST_ENV_RELEASE_USE_PROXY=1 bash scripts/run_release.sh --project <project> --branch <branch>
 ```
 
-然后按实际环境填写 `local/test-env-release.env`，不要提交该文件。
+推荐做法是把凭据放到仓库外的本地文件里：
 
-如果你不想放在 skill 目录里，也可以继续使用仓库外的本地文件：
-
-- 回退路径：`~/.codex/memories/test-env-release.env`
-- 或者通过 `TEST_ENV_RELEASE_SECRET_FILE=/path/to/file` 指定其他路径
+- 默认路径：`$HOME/.codex/memories/test-env-release.env`
+- 或者通过 `TEST_ENV_RELEASE_SECRET_FILE=/path/to/file` 指定其他仓库外文件
 
 文件格式示例：
 
@@ -42,19 +36,28 @@ TEST_ENV_JENKINS_USER=admin
 TEST_ENV_JENKINS_TOKEN=replace-with-token
 TEST_ENV_KUBOARD_URL=http://kuboard.example.com/
 TEST_ENV_KUBOARD_TOKEN=replace-with-kuboard-token
+TEST_ENV_RELEASE_CONFIG=/absolute/path/outside/repo/project-map.json
+# Optional: keep shell proxy variables instead of bypassing them.
+# TEST_ENV_RELEASE_USE_PROXY=1
 ```
 
 真实凭据文件不应提交到仓库。
 
 ## 项目映射
 
-默认读取：
-
-- `./references/project-map.json`
-
-也可以通过环境变量覆盖：
+默认读取外部 env 中的：
 
 - `TEST_ENV_RELEASE_CONFIG=/path/to/project-map.json`
+
+如果没有设置 `TEST_ENV_RELEASE_CONFIG`，脚本默认读取仓库外的：
+
+- `$HOME/.codex/memories/test-env-project-map.json`
+
+仓库内的 `./references/project-map.json` 仅保留占位结构，不保存真实项目名、Jenkins job、K8s workload 或历史构建备注。
+
+新增或补齐项目映射时，只能修改 `TEST_ENV_RELEASE_CONFIG` 指向的外部 JSON 文件；未显式指定时，修改 `$HOME/.codex/memories/test-env-project-map.json`。不要把真实项目映射补到 skill 自己的 `references/` 目录。
+
+也可以用 `TEST_ENV_RELEASE_PROJECT_OVERRIDES_JSON` 在 env 文件里补充少量项目映射；值必须是 JSON 对象。
 
 ## Kubernetes 访问
 
@@ -77,17 +80,17 @@ TEST_ENV_KUBOARD_TOKEN=replace-with-kuboard-token
 优先用 skill 自带入口，而不是直接手工拼 Python 命令：
 
 ```bash
-bash scripts/run_release.sh --project channel-center --branch origin/pro
-bash scripts/run_release.sh --project channel-center --branch origin/pro --deploy-mode kuboard
+bash scripts/run_release.sh --project <project> --branch <branch>
+bash scripts/run_release.sh --project <project> --branch <branch> --deploy-mode kuboard
 ```
 
 如果要直接调核心脚本，也可以：
 
 ```bash
-python3 scripts/release_test_env.py --project channel-center --branch origin/pro
-python3 scripts/release_test_env.py --project channel-center --branch origin/pro --deploy-mode kubectl
-python3 scripts/release_test_env.py --project channel-center --branch origin/pro --deploy-mode kuboard
-python3 scripts/release_test_env.py --project channel-center --branch origin/pro --allow-manual-image-trigger
+python3 scripts/release_test_env.py --project <project> --branch <branch>
+python3 scripts/release_test_env.py --project <project> --branch <branch> --deploy-mode kubectl
+python3 scripts/release_test_env.py --project <project> --branch <branch> --deploy-mode kuboard
+python3 scripts/release_test_env.py --project <project> --branch <branch> --allow-manual-image-trigger
 ```
 
 ## 可选依赖自举

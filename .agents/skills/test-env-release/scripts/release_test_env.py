@@ -21,9 +21,22 @@ WORKLOAD_API_RESOURCES = {
     "statefulset": "statefulsets",
 }
 
+PROXY_ENV_VARS = (
+    "http_proxy",
+    "https_proxy",
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "all_proxy",
+    "ALL_PROXY",
+)
+
 JSON_PARAMETER_VALUE_FIELDS = {
     "com.datalex.jdkparameter.JavaParameterDefinition": "selectedJDK",
 }
+
+DEFAULT_SECRET_FILE = Path.home() / ".codex" / "memories" / "test-env-release.env"
+DEFAULT_CONFIG_FILE = Path.home() / ".codex" / "memories" / "test-env-project-map.json"
+PLACEHOLDER_CONFIG_FILE = Path(__file__).resolve().parent.parent / "references" / "project-map.json"
 
 
 def fatal(message: str, exit_code: int = 1) -> None:
@@ -33,6 +46,28 @@ def fatal(message: str, exit_code: int = 1) -> None:
 
 def info(message: str) -> None:
     print(f"[INFO] {message}")
+
+
+def env_flag_enabled(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def proxy_env_keys_present() -> List[str]:
+    return [name for name in PROXY_ENV_VARS if os.environ.get(name)]
+
+
+def configure_proxy_behavior() -> None:
+    if env_flag_enabled("TEST_ENV_RELEASE_USE_PROXY"):
+        return
+    present = proxy_env_keys_present()
+    for name in PROXY_ENV_VARS:
+        os.environ.pop(name, None)
+    if present:
+        info(
+            "Ignoring proxy environment for test-env-release requests: "
+            + ", ".join(sorted(present))
+            + ". Set TEST_ENV_RELEASE_USE_PROXY=1 to keep proxy usage."
+        )
 
 
 def load_optional_env_file(path: Path) -> None:
@@ -54,19 +89,31 @@ def load_optional_env_file(path: Path) -> None:
 
 
 def resolve_default_secret_file() -> Path:
-    skill_local = Path(__file__).resolve().parent.parent / "local" / "test-env-release.env"
-    if skill_local.exists():
-        return skill_local
-    return Path.home() / ".codex" / "memories" / "test-env-release.env"
+    return DEFAULT_SECRET_FILE
 
 
 def load_json(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        fatal(f"Config file not found: {path}")
+        fatal(
+            f"Config file not found: {path}. Keep the real release map outside the skill repository. "
+            f"Use {PLACEHOLDER_CONFIG_FILE} only as a placeholder structure reference."
+        )
     except json.JSONDecodeError as exc:
         fatal(f"Invalid JSON in {path}: {exc}")
+
+
+def load_release_config(path: Path) -> dict:
+    config = load_json(path)
+    raw_overrides = os.environ.get("TEST_ENV_RELEASE_PROJECT_OVERRIDES_JSON")
+    if raw_overrides:
+        try:
+            overrides = json.loads(raw_overrides)
+        except json.JSONDecodeError as exc:
+            fatal(f"Invalid TEST_ENV_RELEASE_PROJECT_OVERRIDES_JSON: {exc}")
+        config.setdefault("projects", {}).update(overrides)
+    return config
 
 
 def api_json_url(base: str, tree: Optional[str] = None) -> str:
@@ -206,12 +253,15 @@ class JenkinsClient:
         return self.get_text(f"{build_url(self.base_url, job_name, build_number)}/consoleText")
 
 
-def resolve_config(config: dict, project: str) -> dict:
+def resolve_config(config: dict, project: str, config_path: Path) -> dict:
     defaults = config.get("defaults", {})
     projects = config.get("projects", {})
     project_cfg = projects.get(project)
     if not project_cfg:
-        fatal(f"Project '{project}' is not configured in the release map")
+        fatal(
+            f"Project '{project}' is not configured in the release map: {config_path}. "
+            "Add the mapping to that external JSON file, not to the skill repository."
+        )
     merged = dict(defaults)
     merged.update(project_cfg)
     merged["project"] = project
@@ -740,13 +790,11 @@ def main() -> None:
     secret_file_override = os.environ.get("TEST_ENV_RELEASE_SECRET_FILE")
     secret_file = Path(secret_file_override) if secret_file_override else resolve_default_secret_file()
     load_optional_env_file(secret_file)
+    configure_proxy_behavior()
 
-    config_path = Path(args.config or os.environ.get(
-        "TEST_ENV_RELEASE_CONFIG",
-        str(Path(__file__).resolve().parent.parent / "references" / "project-map.json"),
-    ))
-    config = load_json(config_path)
-    cfg = resolve_config(config, args.project)
+    config_path = Path(args.config or os.environ.get("TEST_ENV_RELEASE_CONFIG", str(DEFAULT_CONFIG_FILE)))
+    config = load_release_config(config_path)
+    cfg = resolve_config(config, args.project, config_path)
 
     jenkins_url = os.environ.get("TEST_ENV_JENKINS_URL")
     jenkins_user = os.environ.get("TEST_ENV_JENKINS_USER")

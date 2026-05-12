@@ -1,0 +1,7 @@
+interface:
+  display_name: "需求交付"
+  short_description: "需求到交付的自动研发闭环"
+  default_prompt: "Use $requirement-delivery to run a concrete requirement through PRD, design, TDD, implementation, review, fix loops, and final delivery reporting."
+
+policy:
+  allow_implicit_invocation: true

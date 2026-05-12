@@ -1,0 +1,7 @@
+interface:
+  display_name: "长项目协调"
+  short_description: "管理长项目、复杂需求和新项目启动，拆分可交付任务并衔接 requirement-delivery"
+  default_prompt: "Use $long-project-coordinator to establish durable project context, split large work into implementation-ready tasks, maintain task/decision/handoff artifacts, and hand off concrete tasks to $requirement-delivery."
+
+policy:
+  allow_implicit_invocation: true

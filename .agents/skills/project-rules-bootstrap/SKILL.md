@@ -12,8 +12,10 @@ Use this skill when the user wants one reusable pattern for:
 - evidence-based repository coding constraints
 - a thin root `AGENTS.md`
 - a dedicated `docs/agent/CODING_RULES.md` that carries the anti-hallucination and evidence rules
+- a baseline engineering behavior section adapted from lightweight coding-agent principles: understand first, keep it simple, make precise edits, and validate against the goal
 - a default implementation rule that keeps requirement delivery separate from refactoring unless the user explicitly asks for refactoring
 - routed guidance under `docs/agent/`
+- a stable requirement documentation structure under `doc/requirements/`
 
 This skill is for generating or refreshing repository coding constraints. It is not a generic documentation pass.
 
@@ -31,7 +33,8 @@ Treat this as a two-phase operation:
 - Run `scripts/scan_repo_basics.sh <repo-root>` before drafting any repository-specific constraint.
 - Read [references/evidence-scan-checklist.md](references/evidence-scan-checklist.md).
 - Inventory root-level markdown files before deciding what to keep or rewrite.
-- Use the scan output to inspect not only build files and startup candidates, but also source roots, runtime config, RPC/MQ/scheduler candidates, persistence and migration clues, and CI/container/deploy files.
+- Use the scan output to inspect not only build files and startup candidates, but also source roots, runtime config, RPC/MQ/scheduler candidates, persistence and migration clues, framework wiring clues, and CI/container/deploy files.
+- For Spring / Dubbo / DI-based repositories, inspect dependency injection conventions such as `@Autowired`, `@Resource`, constructor injection, `@Reference`, and `@DubboReference` before drafting code-change constraints.
 - Treat the scan output as candidate evidence only; before writing a repository-specific conclusion, open the returned code or config files and confirm the implementation from code.
 - Do not infer repository facts from filename alone; use code, config, and scan results as evidence.
 
@@ -44,6 +47,7 @@ Treat this as a two-phase operation:
   - files that will stay in root
   - files that will be updated in place
   - files that will be newly created
+  - whether `doc/requirements/INDEX.md` and requirement archive rules will be introduced or preserved
   - unresolved ambiguities or repository facts left as `待核实`
 - Do not move, rewrite, delete, or overwrite files until the user explicitly confirms the plan.
 - This skill only manages:
@@ -53,6 +57,7 @@ Treat this as a two-phase operation:
   - `docs/agent/CODE_CHANGE_GUIDE.md`
   - `docs/agent/RESULT_GUIDE.md`
   - `docs/agent/ISSUE_REPAIR_GUIDE.md`
+  - `doc/requirements/INDEX.md` when requirement archival rules are introduced
 - Do not expand into `docs/project/` or `docs/workitems/` unless the user explicitly asks.
 
 ### 3. Apply the target layout only after confirmation
@@ -62,6 +67,7 @@ Treat this as a two-phase operation:
 - The default target is:
   - root `AGENTS.md` stays thin
   - `docs/agent/` stores routed rules and prompts
+  - `doc/requirements/` stores requirement bundles and their index
   - repository-specific constraints are written only when backed by current code evidence
 - Keep root-level markdown limited to repository entry files unless the user explicitly wants otherwise.
 
@@ -82,6 +88,7 @@ Treat this as a two-phase operation:
 ### 5. Create or update routed docs with templates
 
 - Read the matching template before creating or rewriting each routed doc:
+  - [references/baseline-engineering-principles.md](references/baseline-engineering-principles.md)
   - [references/coding-constraints-template.md](references/coding-constraints-template.md)
   - [references/project-agent-guide-template.md](references/project-agent-guide-template.md)
   - [references/code-change-guide-template.md](references/code-change-guide-template.md)
@@ -93,6 +100,11 @@ Treat this as a two-phase operation:
 - Create or update `docs/agent/RESULT_GUIDE.md` when the repo needs strict evidence rules for reviews or deterministic conclusions.
 - Create or update `docs/agent/ISSUE_REPAIR_GUIDE.md` when the repo frequently has black-box debugging, environment mismatch, or API-diff tasks.
 - When writing repository-specific details into these docs, only write facts backed by the code scan or explicitly mark them `待核实`.
+- In `docs/agent/CODING_RULES.md`, include the baseline engineering behavior rules unless the repository already has stricter equivalents:
+  - understand before coding; ask only blocking questions and record low-risk assumptions
+  - prefer the simplest sufficient solution and avoid premature abstractions
+  - make targeted edits and keep unrelated files, style, and refactors out of scope
+  - validate against acceptance criteria with the closest useful tests or explain gaps
 - In `docs/agent/CODING_RULES.md` and `docs/agent/CODE_CHANGE_GUIDE.md`, encode the default rule that requirement implementation and refactoring are separate tracks:
   - do not refactor by default while implementing a requirement
   - do not rename, move, extract, merge, or rewrite unrelated code unless it is required to land the requested change safely
@@ -102,6 +114,24 @@ Treat this as a two-phase operation:
   - the constraint itself
   - one or more evidence paths
   - `待核实` when the evidence is incomplete
+- In Spring / Dubbo / DI-based repositories, add a dependency-injection closure rule when evidence exists:
+  - every newly added dependency field must use the correct project-local wiring mechanism, for example Spring `@Autowired` / `@Resource`, constructor injection, or Dubbo `@Reference` / `@DubboReference`
+  - choose the wiring style by checking existing uses of the same interface or package, not by naming alone
+  - before finishing a code change, search for newly added bare dependency fields such as `Service`, `Mapper`, `Repository`, `Client`, `Facade`, `Template`, `Producer`, or `Consumer` without an injection annotation, constructor binding, or project-local registration
+- In `docs/agent/CODE_CHANGE_GUIDE.md`, require a post-code self-review checklist:
+  - inspect the diff for newly added dependencies, entrypoints, persistence calls, external calls, async hooks, and configuration keys
+  - for each new dependency, confirm the injection annotation, constructor binding, mapper scan, or project-local registration is present
+  - if dependency wiring cannot be confirmed, mark the change as `待核实` and do not claim it is verified
+- In `docs/agent/RESULT_GUIDE.md`, include dependency-wiring review rules for code reviews and final conclusions:
+  - a missing or wrong DI/RPC annotation can be a confirmed finding only when the actual entry/call path reaches the dependency use
+  - if the path is not confirmed, downgrade it to an open question or `待核实`
+- In `docs/agent/CODE_CHANGE_GUIDE.md`, when the repository does not already have a stronger requirement-document convention, add the default archival structure:
+  - `doc/requirements/INDEX.md`
+  - `doc/requirements/<year>/REQ-YYYYMMDD-topic/README.md`
+  - `doc/requirements/<year>/REQ-YYYYMMDD-topic/PRD.md`
+  - `doc/requirements/<year>/REQ-YYYYMMDD-topic/TECH_DESIGN.md`
+  - `doc/requirements/<year>/REQ-YYYYMMDD-topic/raw/`
+  - requirement documents should be grouped by requirement, not flat under `doc/`
 
 ### 6. Validate the generated constraints
 
@@ -139,6 +169,7 @@ Treat this as a two-phase operation:
 - Read [references/evidence-scan-checklist.md](references/evidence-scan-checklist.md) before drafting repository-specific constraints.
 - Read [references/target-layout.md](references/target-layout.md) before creating folders or writing files.
 - Read [references/root-agents-template.md](references/root-agents-template.md) before rewriting the root `AGENTS.md`.
+- Read [references/baseline-engineering-principles.md](references/baseline-engineering-principles.md) before writing baseline coding behavior into generated docs.
 - Read [references/coding-constraints-template.md](references/coding-constraints-template.md) before creating `docs/agent/CODING_RULES.md`.
 - Read [references/project-agent-guide-template.md](references/project-agent-guide-template.md) before creating `docs/agent/PROJECT_AGENT_GUIDE.md`.
 - Read [references/code-change-guide-template.md](references/code-change-guide-template.md) before creating `docs/agent/CODE_CHANGE_GUIDE.md`.
